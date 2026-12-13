@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabinet Osteo Santé</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">OSTEO<span>SANTÉ</span></div>
+
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#apropos">À propos</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#rendezvous" class="btn">Prendre rendez-vous</a>
+    </header>
+
+    <section class="hero" id="accueil">
+        <div class="hero-image">
+    <img src="{{ url_for('static', filename='cabinet.png.jpeg') }}" alt="Cabinet Osteo Santé">
+</div>
+        <div class="hero-content">
+            <p class="subtitle">VOTRE BIEN-ÊTRE, NOTRE PRIORITÉ</p>
+
+            <h1>Retrouvez votre équilibre, naturellement.</h1>
+
+            <p class="description">
+                Découvrez une approche personnalisée de l'ostéopathie
+                pour soulager vos douleurs et améliorer votre mobilité.
+            </p>
+
+            <a href="#rendezvous" class="btn">
+                Prendre rendez-vous
+            </a>
+        </div>
+    </section>
+
+    <section id="apropos">
+        <h2>Bienvenue chez Osteo Santé</h2>
+        <p>
+            Nous vous accompagnons vers un meilleur équilibre
+            et un bien-être durable grâce à une prise en charge personnalisée.
+        </p>
+    </section>
+<section id="services">
+    <p class="subtitle">CE QUE NOUS PROPOSONS</p>
+    <h2>Nos Services</h2>
+    <p>Une approche personnalisée pour votre bien-être.</p>
+
+    <div class="services">
+
+        <div class="service">
+            <h3>Ostéopathie générale</h3>
+            <p>Un accompagnement adapté à vos besoins et à votre mobilité.</p>
+        </div>
+
+        <div class="service">
+            <h3>Ostéopathie sportive</h3>
+            <p>Un accompagnement dédié aux sportifs.</p>
+        </div>
+
+        <div class="service">
+            <h3>Bien-être</h3>
+            <p>Un suivi personnalisé pour votre confort quotidien.</p>
+        </div>
+
+    </div>
+</section>
+<section id="apropos" class="about">
+    <p class="subtitle">QUI SOMMES-NOUS ?</p>
+
+    <h2>À propos de notre cabinet</h2>
+
+    <p>
+        Bienvenue chez Cabinet Osteo Santé.
+        Nous proposons une approche personnalisée
+        pour accompagner chaque patient vers un
+        meilleur confort et une meilleure mobilité.
+    </p>
+
+    <a href="#rendezvous" class="btn">
+        Découvrir nos consultations
+    </a>
+</section>
+    <section class="why-us">
+    <h2>Pourquoi choisir notre cabinet ?</h2>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <h3>Écoute attentive</h3>
+            <p>Nous prenons le temps de comprendre vos besoins.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>Approche personnalisée</h3>
+            <p>Chaque patient bénéficie d'un accompagnement adapté.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>Cadre chaleureux</h3>
+            <p>Un espace calme et agréable pour votre confort.</p>
+        </div>
+
+    </div>
+</section>
+<section class="testimonials">
+    <h2>Avis de nos patients</h2>
+    <p class="subtitle">Leur expérience compte pour nous</p>
+
+    <div class="testimonial-grid">
+
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Un accueil chaleureux et une très bonne expérience."</p>
+            <h3>Patient 1</h3>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Un cabinet agréable et une prise en charge attentive."</p>
+            <h3>Patient 2</h3>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Une expérience professionnelle et rassurante."</p>
+            <h3>Patient 3</h3>
+        </div>
+
+    </div>
+</section>
+<section class="contact" id="contact">
+    <h2>Contactez-nous</h2>
+    <p>Nous sommes à votre écoute pour toute question.</p>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h3>Nos coordonnées</h3>
+            <p>📍 Adresse : Meknès, Maroc</p>
+            <p>📞 Téléphone : À compléter</p>
+            <p>✉️ Email : À compléter</p>
+            <p>🕒 Horaires : Sur rendez-vous</p>
+        </div>
+
+        <div class="contact-form">
+            <h3>Envoyez-nous un message</h3>
+
+            <form>
+                <input type="text" placeholder="Votre nom" required>
+                <input type="email" placeholder="Votre email" required>
+                <input type="tel" placeholder="Votre téléphone">
+                <textarea placeholder="Votre message" required></textarea>
+                <button type="submit">Envoyer</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+    <section id="rendezvous" class="booking">
+    <p class="subtitle">PRENEZ SOIN DE VOUS</p>
+    <h2>Prendre rendez-vous</h2>
+    <p>Remplissez le formulaire pour demander votre consultation.</p>
+
+    <form class="booking-form" id="bookingForm" action="/rendezvous" method="POST">
+        <label>Nom complet</label>
+        <input type="text" name="nom" placeholder="Votre nom complet" required>
+
+        <label>Adresse email</label>
+        <input type="email" name="email" placeholder="exemple@email.com" required>
+
+        <label>Téléphone</label>
+        <input type="tel" name="telephone" placeholder="Votre numéro" required>
+
+        <label>Date souhaitée</label>
+        <input type="date" name="date" required>
+
+        <label>Heure souhaitée</label>
+        <select name="heure" required>
+            <option value="">Choisir une heure</option>
+            <option>09:00</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>14:00</option>
+            <option>15:00</option>
+            <option>16:00</option>
+            </select>
+            <label>Motif de consultation</label>
+        <textarea name="motif" placeholder="Décrivez brièvement votre besoin"></textarea>
+
+        <button type="submit">Envoyer ma demande</button>
+
+    </form>
+</section>
+        <section id="services" class="services">
+    <div class="container">
+        <h2>Nos Services</h2>
+        <p>Découvrez nos soins et accompagnements</p>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <h3>Ostéopathie générale</h3>
+                <p>Une prise en charge adaptée à vos besoins.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Douleurs du dos</h3>
+                <p>Accompagnement des douleurs dorsales et lombaires.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Ostéopathie sportive</h3>
+                <p>Accompagnement des sportifs et récupération.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Ostéopathie pédiatrique</h3>
+                <p>Accompagnement ostéopathique des nourrissons et enfants.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section id="about" class="about">
+    <div class="about-container">
+
+        <div class="about-image">
+            <img src="static/cabinet.jpg" alt="Notre cabinet">
+        </div>
+
+        <div class="about-content">
+            <h2>À propos du cabinet</h2>
+
+            <p>
+                Bienvenue dans notre cabinet d'ostéopathie.
+                Nous vous accompagnons avec une approche
+                personnalisée et adaptée à vos besoins.
+            </p>
+
+            <h3>Notre approche</h3>
+            <p>
+                Une prise en charge attentive pour améliorer
+                votre confort et votre mobilité.
+            </p>
+
+            <h3>Notre mission</h3>
+            <p>
+                Vous accompagner vers un meilleur bien-être.
+            </p>
+        </div>
+
+    </div>
+</section>
+        <label>Motif de consultation</label>
+        <textarea name="motif" placeholder="Décrivez brièvement votre demande"></textarea>
+
+        <button type="submit" class="btn">Envoyer ma demande</button>
+
+    </form>
+</section>
+
+    <section id="contact" class="contact">
+    <p class="subtitle">RESTONS EN CONTACT</p>
+    <h2>Contactez notre cabinet</h2>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <h3>Cabinet Osteo Santé</h3>
+            <p>📍 Adresse : À compléter</p>
+            <p>📞 Téléphone : À compléter</p>
+            <p>✉️ Email : À compléter</p>
+            <p>🕒 Horaires : Sur rendez-vous</p>
+        </div>
+    </div>
+</section>
+
+    <footer>
+        <p>©️ 2026 Cabinet Osteo Santé. Tous droits réservés.</p>
+    </footer>
+
+   <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <footer class="footer">
+    <div class="footer-content">
+
+        <div>
+            <h2>Osteo Santé</h2>
+            <p>Votre bien-être, notre priorité.</p>
+        </div>
+
+        <div>
+            <h3>Navigation</h3>
+            <a href="#services">Nos services</a>
+            <a href="#about">À propos</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>Meknès, Maroc</p>
+            <p>Sur rendez-vous</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>©️ 2026 Osteo Santé - Tous droits réservés.</p>
+    </div>
+</footer>
+</body>
+</html>

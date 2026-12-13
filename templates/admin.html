@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Cabinet Osteo Santé</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f0;
+            margin: 0;
+            padding: 30px;
+            color: #344b40;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .stat-card h3 {
+            font-size: 15px;
+            color: #777;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .green { color: #39865b; }
+        .orange { color: #d28a36; }
+        .red { color: #c75b5b; }
+        .dark { color: #344b40; }
+
+        .table-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #e5ede6;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .delete-btn, .status-btn {
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .delete-btn {
+            background: #c75b5b;
+        }
+
+        .confirm-btn {
+            background: #39865b;
+        }
+
+        .cancel-btn {
+            background: #d28a36;
+        }
+
+        .pending {
+            color: #c28a30;
+            font-weight: bold;
+        }
+
+        .confirmed {
+            color: #39865b;
+            font-weight: bold;
+        }
+
+        .cancelled {
+            color: #c75b5b;
+            font-weight: bold;
+        }
+
+        form {
+            display: inline-block;
+        }
+
+        @media (max-width: 850px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 15px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 18px 8px;
+            }
+
+            .stat-card p {
+                font-size: 24px;
+            }
+        }
+        .chart-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.chart-box h2 {
+    color: #344b40;
+    margin-bottom: 20px;
+}
+
+.chart-box canvas {
+    max-width: 400px;
+    max-height: 350px;
+    margin: auto;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Dashboard Admin</h1>
+
+    <p class="subtitle">
+        Cabinet Osteo Santé - Espace administrateur
+    </p>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total rendez-vous</h3>
+            <p class="dark">{{ total }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Confirmés</h3>
+            <p class="green">{{ confirmes }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>En attente</h3>
+            <p class="orange">{{ attente }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Annulés</h3>
+            <p class="red">{{ annules }}</p>
+        </div>
+
+    </div>
+<div class="chart-box">
+    <h2>Statistiques des rendez-vous</h2>
+    <canvas id="rdvChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    console.log("Chart JS is working");
+const ctx = document.getElementById('rdvChart');
+
+new Chart(ctx, {
+    type: 'doughnut',
+
+    data: {
+        labels: ['Confirmés', 'En attente', 'Annulés'],
+
+        datasets: [{
+   data: [{{ confirmes }}, {{ attente }}, {{ annules }}],
+            backgroundColor: [
+                '#39865b',
+                '#d28a36',
+                '#c75b5b'
+            ],
+            borderWidth: 3,
+            borderColor: '#ffffff'
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+</script>
+    <div class="table-box">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Téléphone</th>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Motif</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for rdv in rendezvous %}
+
+                <tr>
+                    <td>{{ rdv[1] }}</td>
+                    <td>{{ rdv[2] }}</td>
+                    <td>{{ rdv[3] }}</td>
+                    <td>{{ rdv[4] }}</td>
+                    <td>{{ rdv[5] }}</td>
+                    <td>{{ rdv[6] }}</td>
+
+                    <td>
+                        {% if rdv[7] == "Confirmé" %}
+                            <span class="confirmed">Confirmé</span>
+                        {% elif rdv[7] == "Annulé" %}
+                            <span class="cancelled">Annulé</span>
+                        {% else %}
+                            <span class="pending">En attente</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+
+                        <form action="{{ url_for('modifier_statut', id=rdv[0]) }}" method="POST">
+                            <input type="hidden" name="statut" value="Confirmé">
+                            <button type="submit" class="status-btn confirm-btn">
+                                Confirmer
+                            </button>
+                        </form>
+
+                        <form action="{{ url_for('modifier_statut', id=rdv[0]) }}" method="POST">
+                            <input type="hidden" name="statut" value="Annulé">
+                            <button type="submit" class="status-btn cancel-btn">
+                                Annuler
+                            </button>
+                        </form>
+
+                        <form action="{{ url_for('supprimer_rdv', id=rdv[0]) }}"
+                              method="POST"
+                              onsubmit="return confirm('Supprimer ce rendez-vous ?');">
+                            <button type="submit" class="delete-btn">
+                                Supprimer
+                            </button>
+                        </form>
+
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8" class="empty">
+                        Aucun rendez-vous pour le moment.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
